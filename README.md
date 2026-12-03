@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/banner.svg" alt="Hand-drawn sketch: Hacker News, Reddit, arXiv, GitHub and engineering blogs flow into a funnel with gears and a steaming pipe, labelled content-engine, which writes one brief" width="840">
+  <img src="assets/banner.svg" alt="Hand-drawn sketch: Hacker News, arXiv, GitHub and engineering blogs flow into a funnel with gears and a steaming pipe, labelled content-engine, which writes one brief" width="840">
 </p>
 
 <p align="center">
@@ -121,7 +121,7 @@ The top of `brief.md` is a short list of what is being talked about most, so you
 reading after it:
 
 - **Trending topics** (up to 5): a name that several unrelated sources are writing about
-  (for example a CEO resigning, covered by Reddit, a newsletter and a news site), or one
+  (for example a CEO resigning, covered by Hacker News, a newsletter and a news site), or one
   link that more than one source carried (a blog post that is also on Hacker News).
 - **Most discussed**: the Hacker News stories with the most points, up to 3, above 50 points.
 
