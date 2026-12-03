@@ -211,15 +211,16 @@ def banner(letter: Lettering) -> str:
     out = [f'<path d="{clean_path(rrect(3, 3, W - 6, H - 6, 16), True)}" fill="{PAPER}"/>',
            hand.stroke(rrect(3, 3, W - 6, H - 6, 16), 1.4, "#d8d2c4", amp=1.0, passes=1)]
 
-    sources = [("Hacker News", ORANGE), ("Reddit", PINK), ("arXiv + HF papers", GREEN),
-               ("GitHub", PURPLE), ("Eng blogs", BLUE)]
+    sources = [("Hacker News", ORANGE), ("arXiv + HF papers", GREEN), ("GitHub", PURPLE), ("Eng blogs", BLUE)]
     flows = []
     for i, (label, color) in enumerate(sources):
-        cy = 60 + i * 50
+        # Centred on the funnel's mouth (y 160) however many sources are listed.
+        off = i - (len(sources) - 1) / 2
+        cy = 160 + off * 50
         pill = rrect(34, cy - 18, 164, 36, 12)
         out += [hand.solid(pill, color), hand.stroke(pill), letter.text(label, 116, cy + 5, 14.5)]
         # Each arrow lands at its own height on the funnel's mouth.
-        end = (336, 124 + i * 18)
+        end = (336, 160 + off * 18)
         ctrl = ((250, cy), (270, end[1]))
         curve = bezier((204, cy), *ctrl, end)
         out += [hand.stroke(curve, 1.6, amp=1.0),
@@ -274,7 +275,7 @@ def banner(letter: Lettering) -> str:
     out.append(f'<circle r="5" fill="#ffd43b" stroke="{INK}" stroke-width="1.3">'
                f'<animateMotion dur="1.4s" repeatCount="indefinite" path="M504 160 L580 160"/></circle>')
 
-    label = ("Hand-drawn sketch: Hacker News, Reddit, arXiv, GitHub and engineering blogs flow into "
+    label = ("Hand-drawn sketch: Hacker News, arXiv, GitHub and engineering blogs flow into "
              "a funnel with gears and a steaming pipe, labelled content-engine, which writes one brief.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
             f'role="img" aria-label="{label}">\n' + "\n".join(out) + "\n</svg>\n")
